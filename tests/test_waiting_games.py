@@ -34,7 +34,7 @@ def test_analyze_games_sorting_and_reasons() -> None:
             "deleted": False,
             "ownerId": "user-other",
             "players": [
-                {"id": "p1", "userId": "user-me", "name": "Chris", "status": "joined"},
+                {"id": "p1", "userId": "user-me", "name": "Sam", "status": "joined"},
                 {"id": "p2", "userId": "user-other", "name": "Alice", "status": "joined"},
             ],
             "activePlayerIds": ["p1"],
@@ -51,7 +51,7 @@ def test_analyze_games_sorting_and_reasons() -> None:
             "deleted": False,
             "ownerId": "user-me",
             "players": [
-                {"id": "p10", "userId": "user-me", "name": "Chris", "status": "joined"},
+                {"id": "p10", "userId": "user-me", "name": "Sam", "status": "joined"},
                 {"id": "p20", "userId": "user-bob", "name": "Bob", "status": "joined"},
             ],
             "activePlayerIds": ["p10"],
@@ -68,7 +68,7 @@ def test_analyze_games_sorting_and_reasons() -> None:
             "deleted": False,
             "ownerId": "user-me",
             "players": [
-                {"id": "p30", "userId": "user-me", "name": "Chris", "status": "joined"},
+                {"id": "p30", "userId": "user-me", "name": "Sam", "status": "joined"},
                 {"id": "p40", "userId": "user-carol", "name": "Carol", "status": "joined"},
             ],
             "activePlayerIds": ["p40"],
@@ -85,7 +85,7 @@ def test_analyze_games_sorting_and_reasons() -> None:
             "deleted": False,
             "ownerId": "user-dave",
             "players": [
-                {"id": "p50", "userId": "user-me", "name": "Chris", "status": "invited"},
+                {"id": "p50", "userId": "user-me", "name": "Sam", "status": "invited"},
                 {"id": "p60", "userId": "user-dave", "name": "Dave", "status": "joined"},
             ],
             "createdAt": "2026-10-26T14:30:00Z",
@@ -102,7 +102,7 @@ def test_analyze_games_sorting_and_reasons() -> None:
     snapshot = analyze_games(
         games=games,
         user_id=user_id,
-        username="Chris",
+        username="Sam",
         catalog_titles=catalog,
         base_url="https://boardtogether.games",
         now=now,

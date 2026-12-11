@@ -23,7 +23,7 @@ def _sample_snapshot():
             "deleted": False,
             "ownerId": "user-2",
             "players": [
-                {"id": "p1", "userId": "user-1", "name": "Chris", "status": "joined"},
+                {"id": "p1", "userId": "user-1", "name": "Sam", "status": "joined"},
                 {"id": "p2", "userId": "user-2", "name": "Alice", "status": "joined"},
             ],
             "activePlayerIds": ["p1"],
@@ -39,7 +39,7 @@ def _sample_snapshot():
             "deleted": False,
             "ownerId": "user-1",
             "players": [
-                {"id": "p3", "userId": "user-1", "name": "Chris", "status": "joined"},
+                {"id": "p3", "userId": "user-1", "name": "Sam", "status": "joined"},
                 {"id": "p4", "userId": "user-3", "name": "Bob", "status": "joined"},
             ],
             "activePlayerIds": ["p3"],
@@ -50,7 +50,7 @@ def _sample_snapshot():
     return analyze_games(
         games=games,
         user_id="user-1",
-        username="Chris",
+        username="Sam",
         catalog_titles={"indonesia": "Indonesia", "1846": "1846"},
         now=now,
     )

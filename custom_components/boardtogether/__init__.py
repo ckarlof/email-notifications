@@ -35,7 +35,6 @@ from .const import (
     DEFAULT_ONLY_TURN_NOTIFICATIONS,
     DOMAIN,
     EVENT_NOTIFICATION,
-    LEGACY_NOTIFY_SERVICE_MAP,
     SERVICE_REFRESH_GAMES,
     SERVICE_SEND_TEST_NOTIFICATION,
     SERVICE_SEND_WAITING_GAMES_DIGEST,
@@ -85,9 +84,8 @@ class BoardTogetherCoordinator(DataUpdateCoordinator[GamesSnapshot]):
 
     @property
     def notify_service(self) -> str:
-        """Return configured notify target string (e.g. 'notify.chris_karlof_email_chris_karlof_gmail_com')."""
-        raw = str(self._get_option(CONF_NOTIFY_SERVICE, DEFAULT_NOTIFY_SERVICE)).strip()
-        return LEGACY_NOTIFY_SERVICE_MAP.get(raw, raw)
+        """Return configured notify target string (e.g. 'notify.my_email')."""
+        return str(self._get_option(CONF_NOTIFY_SERVICE, DEFAULT_NOTIFY_SERVICE)).strip()
 
     @property
     def dedupe_mode(self) -> str:
@@ -257,7 +255,7 @@ class BoardTogetherCoordinator(DataUpdateCoordinator[GamesSnapshot]):
         # Fire event on Home Assistant event bus
         self.hass.bus.async_fire(EVENT_NOTIFICATION, event_data)
 
-        # Call configured notify service (e.g., notify.chris_karlof_email)
+        # Call configured notify service (e.g., notify.my_email)
         await self.async_send_notify(title=formatted.title, message=formatted.message)
 
     async def async_send_notify(self, title: str, message: str) -> None:
@@ -350,13 +348,6 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
             new_options[CONF_INCLUDE_WAITING_DIGEST] = False
 
     if config_entry.version < 3:
-        raw_data_svc = str(new_data.get(CONF_NOTIFY_SERVICE, "")).strip()
-        if raw_data_svc in LEGACY_NOTIFY_SERVICE_MAP:
-            new_data[CONF_NOTIFY_SERVICE] = LEGACY_NOTIFY_SERVICE_MAP[raw_data_svc]
-        raw_opt_svc = str(new_options.get(CONF_NOTIFY_SERVICE, "")).strip()
-        if raw_opt_svc in LEGACY_NOTIFY_SERVICE_MAP:
-            new_options[CONF_NOTIFY_SERVICE] = LEGACY_NOTIFY_SERVICE_MAP[raw_opt_svc]
-
         hass.config_entries.async_update_entry(
             config_entry,
             data=new_data,
@@ -364,9 +355,8 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
             version=3,
         )
         _LOGGER.info(
-            "Migrated BoardTogether config entry %s to version 3 (notify_service=%s)",
+            "Migrated BoardTogether config entry %s to version 3",
             config_entry.entry_id,
-            new_options.get(CONF_NOTIFY_SERVICE) or new_data.get(CONF_NOTIFY_SERVICE),
         )
     return True
 

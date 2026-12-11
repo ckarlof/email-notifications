@@ -32,7 +32,6 @@ from .const import (
     DEFAULT_NOTIFY_SERVICE,
     DEFAULT_ONLY_TURN_NOTIFICATIONS,
     DOMAIN,
-    LEGACY_NOTIFY_SERVICE_MAP,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -46,12 +45,8 @@ def _get_notify_service_options(hass: HomeAssistant) -> list[str]:
         f"notify.{svc}"
         for svc in sorted(services.keys())
         if svc not in ("send_message", "notify")
-        and f"notify.{svc}" not in LEGACY_NOTIFY_SERVICE_MAP
     ]
-    options = list(dict.fromkeys([*entity_ids, *service_options]))
-    if DEFAULT_NOTIFY_SERVICE not in options:
-        options.insert(0, DEFAULT_NOTIFY_SERVICE)
-    return options
+    return list(dict.fromkeys([*entity_ids, *service_options]))
 
 
 class BoardTogetherConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -119,11 +114,7 @@ class BoardTogetherConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 )
 
         notify_options = _get_notify_service_options(self.hass)
-        default_notify = (
-            DEFAULT_NOTIFY_SERVICE
-            if DEFAULT_NOTIFY_SERVICE in notify_options
-            else notify_options[0]
-        )
+        default_notify = notify_options[0] if notify_options else DEFAULT_NOTIFY_SERVICE
 
         schema = vol.Schema(
             {
